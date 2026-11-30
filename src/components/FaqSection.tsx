@@ -28,28 +28,32 @@ export function FaqSection({
         }));
 
   return (
-    <section id="faq" className="space-y-5">
-      <div className="max-w-2xl space-y-2">
-        <span className="inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+    <section id="faq" className="mx-auto w-full max-w-3xl space-y-6">
+      <div className="space-y-2 text-center">
+        <span className="inline-block rounded-full border border-primary/20 bg-primary/5 px-3.5 py-1 text-xs font-semibold text-primary">
           {t.eyebrow}
         </span>
-        <h2 className="text-2xl font-bold text-ink sm:text-3xl">{t.title}</h2>
+        <h2 className="text-2xl font-extrabold text-ink sm:text-3xl">{t.title}</h2>
         <p className="text-sm text-muted sm:text-base">{t.subtitle}</p>
       </div>
 
-      <div className="space-y-2.5">
+      <div className="space-y-3">
         {items.map((item, idx) => {
           const isOpen = openIndex === idx;
           return (
             <div
               key={item.id}
-              className="overflow-hidden rounded-xl border border-border bg-white transition hover:border-primary/40"
+              className={`overflow-hidden rounded-2xl border bg-white transition ${
+                isOpen
+                  ? 'border-primary/35 shadow-soft'
+                  : 'border-border shadow-sm hover:border-primary/25'
+              }`}
             >
               <button
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => setOpenIndex((prev) => (prev === idx ? null : idx))}
-                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-start font-semibold text-ink transition hover:bg-surface"
+                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-start font-semibold text-ink transition hover:bg-surface/60"
               >
                 <span className="text-sm sm:text-base">{item.q}</span>
                 <ChevronDown

@@ -40,19 +40,33 @@ async function safeGet<T>(url: string, signal?: AbortSignal): Promise<T | null> 
   }
 }
 
+async function fetchWebsiteTeam(signal?: AbortSignal): Promise<TeamMemberDto[]> {
+  const websitePage = await safeGet<Paginated<TeamMemberDto>>(
+    '/v1/OurTeams/website/GetAll?PageNumber=1&PageSize=12&IsActive=true',
+    signal,
+  );
+  if (websitePage?.items) return websitePage.items;
+
+  const fallbackPage = await safeGet<Paginated<TeamMemberDto>>(
+    '/v1/OurTeams/GetAll?PageNumber=1&PageSize=12&IsActive=true',
+    signal,
+  );
+  return fallbackPage?.items ?? [];
+}
+
 export function pickLocalized(text: LocalizedText | null | undefined, lang: Language): string {
   if (!text) return '';
   return lang === 'ar' ? text.ar || text.en || '' : text.en || text.ar || '';
 }
 
 export async function fetchLandingOverview(signal?: AbortSignal): Promise<LandingOverviewData> {
-  const [settings, social, about, faqPage, banners, teamPage] = await Promise.all([
+  const [settings, social, about, faqPage, banners, team] = await Promise.all([
     safeGet<CenterSettingsDto>('/v1/CenterSettings/website', signal),
     safeGet<SocialSettingsDto>('/v1/SocialMediaLinks/website', signal),
     safeGet<AboutUsDto>('/v1/AboutUs/website', signal),
     safeGet<Paginated<FaqDto>>('/v1/FAQ/website/GetAll?PageNumber=1&PageSize=12', signal),
     safeGet<ActiveBannerDto[]>('/v1/Banners/Active', signal),
-    safeGet<Paginated<TeamMemberDto>>('/v1/OurTeams/GetAll?PageNumber=1&PageSize=8&IsActive=true', signal),
+    fetchWebsiteTeam(signal),
   ]);
 
   return {
@@ -61,7 +75,7 @@ export async function fetchLandingOverview(signal?: AbortSignal): Promise<Landin
     about,
     faqs: faqPage?.items ?? [],
     banners: Array.isArray(banners) ? banners : [],
-    team: teamPage?.items ?? [],
+    team,
   };
 }
 

@@ -20,10 +20,18 @@ const EMPTY_OVERVIEW: LandingOverviewData = {
 export function AppContent(): JSX.Element {
   const { lang, toggleLang, t } = useLanguage();
   const [data, setData] = useState<LandingOverviewData>(EMPTY_OVERVIEW);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const controller = new AbortController();
-    fetchLandingOverview(controller.signal).then(setData).catch(() => {});
+    fetchLandingOverview(controller.signal)
+      .then((res) => {
+        if (!controller.signal.aborted) setData(res);
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
     return () => controller.abort();
   }, []);
 
@@ -43,7 +51,7 @@ export function AppContent(): JSX.Element {
 
       <div className="flex-1">
         <Routes>
-          <Route path="/" element={<HomePage lang={lang} data={data} />} />
+          <Route path="/" element={<HomePage lang={lang} data={data} loading={loading} />} />
           <Route
             path="/privacy-policy"
             element={<LegalPage lang={lang} topic="privacy-policy" />}
