@@ -28,38 +28,38 @@ export function FaqSection({
         }));
 
   return (
-    <section id="faq" className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="text-center">
-        <span className="inline-block rounded-full bg-primary/10 px-4 py-1 text-xs font-bold text-primary">
+    <section id="faq" className="space-y-5">
+      <div className="max-w-2xl space-y-2">
+        <span className="inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
           {t.eyebrow}
         </span>
-        <h2 className="mt-3 text-3xl font-extrabold text-ink sm:text-4xl">{t.title}</h2>
-        <p className="mt-3 text-sm text-muted sm:text-base">{t.subtitle}</p>
+        <h2 className="text-2xl font-bold text-ink sm:text-3xl">{t.title}</h2>
+        <p className="text-sm text-muted sm:text-base">{t.subtitle}</p>
       </div>
 
-      <div className="mt-10 space-y-3">
+      <div className="space-y-2.5">
         {items.map((item, idx) => {
           const isOpen = openIndex === idx;
           return (
             <div
               key={item.id}
-              className="overflow-hidden rounded-2xl border border-primary/10 bg-white shadow-sm"
+              className="overflow-hidden rounded-xl border border-border bg-white transition hover:border-primary/40"
             >
               <button
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => setOpenIndex((prev) => (prev === idx ? null : idx))}
-                className="flex w-full items-center justify-between gap-4 px-6 py-4 text-start font-semibold text-ink transition hover:bg-surface"
+                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-start font-semibold text-ink transition hover:bg-surface"
               >
                 <span className="text-sm sm:text-base">{item.q}</span>
                 <ChevronDown
-                  className={`size-5 shrink-0 text-primary transition-transform ${
+                  className={`size-4 shrink-0 text-primary transition-transform ${
                     isOpen ? 'rotate-180' : ''
                   }`}
                 />
               </button>
               {isOpen && (
-                <div className="border-t border-primary/5 px-6 py-4 text-sm leading-relaxed text-muted">
+                <div className="border-t border-border px-5 py-4 text-sm leading-relaxed text-muted">
                   {item.a}
                 </div>
               )}

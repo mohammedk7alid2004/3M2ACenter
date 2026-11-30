@@ -18,24 +18,24 @@ export function BannersSection({
     banner.contentType?.toLowerCase().startsWith('video/');
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <section className="space-y-4">
+      <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
             <Sparkles className="size-3.5 text-accent" />
             {t.eyebrow}
           </span>
-          <h2 className="mt-2 text-2xl font-bold text-ink sm:text-3xl">{t.title}</h2>
+          <h2 className="mt-2 text-2xl font-bold text-ink">{t.title}</h2>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {banners.map((banner) => (
           <div
             key={banner.id}
-            className="group overflow-hidden rounded-3xl border border-primary/10 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-soft"
+            className="group overflow-hidden rounded-xl border border-border bg-white shadow-sm transition hover:border-primary/40"
           >
-            <div className="relative aspect-[16/9] overflow-hidden bg-primary/5">
+            <div className="relative aspect-[16/9] overflow-hidden bg-surface">
               {isVideo(banner) ? (
                 <video
                   src={banner.fileUrl}
@@ -49,20 +49,20 @@ export function BannersSection({
                   src={banner.fileUrl}
                   alt={banner.fileName}
                   loading="lazy"
-                  className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+                  className="h-full w-full object-cover"
                 />
               )}
             </div>
             {banner.redirectLink && (
-              <div className="flex items-center justify-end px-4 py-3">
+              <div className="flex items-center justify-end border-t border-border px-4 py-2.5">
                 <a
                   href={banner.redirectLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-primary-light"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary-light"
                 >
                   <span>{t.visitLink}</span>
-                  <ArrowUpRight className="size-4" />
+                  <ArrowUpRight className="size-3.5" />
                 </a>
               </div>
             )}

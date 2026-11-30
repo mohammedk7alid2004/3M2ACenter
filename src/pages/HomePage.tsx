@@ -30,55 +30,58 @@ export function HomePage({
     '';
 
   return (
-    <main>
+    <main className="mx-auto flex max-w-6xl flex-col gap-10 px-4 py-8 sm:px-6 sm:py-10">
       <section
         id="download"
-        className="relative overflow-hidden bg-gradient-to-br from-primary via-primary to-primary-dark py-16 text-white sm:py-24"
+        className="relative overflow-hidden rounded-2xl border border-border bg-white p-6 shadow-sm sm:p-10"
       >
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-          <div className="space-y-6 lg:col-span-7">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold text-accent">
-              <CheckCircle2 className="size-4" />
+        <div className="pointer-events-none absolute -top-24 end-0 size-72 rounded-full bg-primary/5 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 start-1/3 size-60 rounded-full bg-accent/10 blur-3xl" />
+
+        <div className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-7">
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-medium text-primary">
+              <CheckCircle2 className="size-3.5" />
               <span>{t.hero.badge}</span>
             </span>
 
-            <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
+            <h1 className="text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl lg:text-5xl">
               {t.hero.titleStart}{' '}
-              <span className="text-accent">{t.hero.titleHighlight}</span>
+              <span className="text-primary">{t.hero.titleHighlight}</span>
             </h1>
 
-            <p className="max-w-2xl text-base leading-relaxed text-sand/90 sm:text-lg">
+            <p className="max-w-xl text-sm leading-relaxed text-muted sm:text-base">
               {t.hero.subtitle}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               {playStoreUrl ? (
                 <a
                   href={playStoreUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 rounded-2xl bg-accent px-5 py-3 text-primary shadow-glow transition hover:brightness-105"
+                  className="inline-flex items-center gap-3 rounded-xl bg-primary px-5 py-3 text-white shadow-sm transition hover:bg-primary-light"
                 >
-                  <Smartphone className="size-6" />
+                  <Smartphone className="size-5 text-accent" />
                   <span className="text-start leading-tight">
-                    <span className="block text-[10px] font-semibold opacity-80">
+                    <span className="block text-[10px] font-medium text-white/80">
                       {t.hero.googlePlaySmall}
                     </span>
-                    <span className="block text-base font-extrabold">{t.hero.googlePlay}</span>
+                    <span className="block text-sm font-bold">{t.hero.googlePlay}</span>
                   </span>
                 </a>
               ) : (
                 <button
                   type="button"
                   onClick={() => setStoreNotice(true)}
-                  className="inline-flex items-center gap-3 rounded-2xl bg-accent px-5 py-3 text-primary shadow-glow transition hover:brightness-105"
+                  className="inline-flex items-center gap-3 rounded-xl bg-primary px-5 py-3 text-white shadow-sm transition hover:bg-primary-light"
                 >
-                  <Smartphone className="size-6" />
+                  <Smartphone className="size-5 text-accent" />
                   <span className="text-start leading-tight">
-                    <span className="block text-[10px] font-semibold opacity-80">
+                    <span className="block text-[10px] font-medium text-white/80">
                       {t.hero.googlePlaySmall}
                     </span>
-                    <span className="block text-base font-extrabold">{t.hero.googlePlay}</span>
+                    <span className="block text-sm font-bold">{t.hero.googlePlay}</span>
                   </span>
                 </button>
               )}
@@ -88,20 +91,20 @@ export function HomePage({
                   href={appStoreUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 rounded-2xl border border-white/25 bg-white/10 px-5 py-3 text-white transition hover:bg-white/20"
+                  className="inline-flex items-center gap-3 rounded-xl border border-border bg-surface px-5 py-3 text-ink transition hover:border-primary/40"
                 >
-                  <Smartphone className="size-6 text-accent" />
+                  <Smartphone className="size-5 text-primary" />
                   <span className="text-start leading-tight">
-                    <span className="block text-[10px] font-medium text-sand/85">
+                    <span className="block text-[10px] font-medium text-muted">
                       {t.hero.appStoreSmall}
                     </span>
-                    <span className="block text-base font-bold">{t.hero.appStore}</span>
+                    <span className="block text-sm font-bold">{t.hero.appStore}</span>
                   </span>
                 </a>
               ) : (
                 <a
                   href="#features"
-                  className="inline-flex items-center gap-2 rounded-2xl border border-white/25 bg-white/10 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-white/20"
+                  className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-4 py-3 text-sm font-medium text-primary transition hover:border-primary/40 hover:bg-primary/5"
                 >
                   <span>{t.hero.exploreFeatures}</span>
                   <ArrowRight className="size-4 rtl:rotate-180" />
@@ -110,16 +113,19 @@ export function HomePage({
             </div>
 
             {storeNotice && (
-              <p className="rounded-xl border border-accent/40 bg-accent/15 px-4 py-2.5 text-xs font-medium text-sand">
+              <p className="rounded-xl border border-border bg-surface px-4 py-2.5 text-xs font-medium text-muted">
                 {t.hero.comingSoonNote}
               </p>
             )}
 
-            <div className="grid max-w-lg grid-cols-3 gap-4 border-t border-white/15 pt-6">
+            <div className="grid grid-cols-3 gap-3 pt-2">
               {t.hero.metrics.map((metric) => (
-                <div key={metric.value}>
-                  <p className="text-xl font-extrabold text-accent sm:text-2xl">{metric.value}</p>
-                  <p className="mt-0.5 text-xs text-sand/80">{metric.label}</p>
+                <div
+                  key={metric.value}
+                  className="rounded-xl border border-border bg-surface px-3.5 py-3"
+                >
+                  <p className="text-lg font-bold text-primary sm:text-xl">{metric.value}</p>
+                  <p className="mt-0.5 text-xs text-muted">{metric.label}</p>
                 </div>
               ))}
             </div>
