@@ -9,7 +9,7 @@ export const translations = {
     nav: {
       features: 'Features',
       about: 'About',
-      team: 'Instructors',
+      team: 'Our Team',
       faq: 'FAQ',
       contact: 'Contact',
       privacy: 'Privacy Policy',
@@ -111,9 +111,35 @@ export const translations = {
       watchVideo: 'Watch Overview',
     },
     team: {
-      eyebrow: 'Our Educators',
+      eyebrow: 'Our Team',
       title: 'Dedicated Team & Instructors',
       subtitle: 'Experienced educators and administrators committed to guiding student progress.',
+      fallbackMembers: [
+        {
+          name: 'Academic Supervision',
+          role: 'Curriculum & Quality',
+          desc: 'Designing structured study plans, materials, and continuous student evaluation.',
+          initials: 'AS',
+        },
+        {
+          name: 'Senior Educators',
+          role: 'Subject Specialists',
+          desc: 'Delivering interactive classroom sessions, recorded explanations, and exam reviews.',
+          initials: 'SE',
+        },
+        {
+          name: 'Student Affairs Team',
+          role: 'Attendance & Scheduling',
+          desc: 'Coordinating group schedules, QR check-in support, and real-time parent updates.',
+          initials: 'SA',
+        },
+        {
+          name: 'Technical Support',
+          role: 'Platform & Mobile App',
+          desc: 'Ensuring smooth access to the 3M2A app, notifications, and digital learning tools.',
+          initials: 'TS',
+        },
+      ],
     },
     faq: {
       eyebrow: 'FAQ',
@@ -382,6 +408,32 @@ export const translations = {
       eyebrow: 'فريق العمل',
       title: 'نخبة المعلمين والإدارة',
       subtitle: 'فريق متخصص لدعم الطلاب وتقديم أفضل تجربة تعليمية منظمة.',
+      fallbackMembers: [
+        {
+          name: 'الإشراف الأكاديمي',
+          role: 'تطوير المناهج والجودة',
+          desc: 'إعداد الخطط الدراسية والمذكرات ومتابعة مستوى التقدم التعليمي للطلاب.',
+          initials: 'أك',
+        },
+        {
+          name: 'نخبة المدرسين',
+          role: 'متخصصو المواد الدراسية',
+          desc: 'تقديم الحصص التفاعلية والشروحات المصورة والمراجعات النهائية باحترافية.',
+          initials: 'م',
+        },
+        {
+          name: 'شؤون الطلاب',
+          role: 'الجداول ومتابعة الحضور',
+          desc: 'تنظيم المجموعات ومتابعة الحضور بالـ QR والتنسيق المستمر مع أولياء الأمور.',
+          initials: 'ط',
+        },
+        {
+          name: 'الدعم الفني',
+          role: 'المنصة وتطبيق الهاتف',
+          desc: 'تقديم المساعدة التقنية الفورية لضمان أفضل تجربة استخدام للتطبيق والإشعارات.',
+          initials: 'د',
+        },
+      ],
     },
     faq: {
       eyebrow: 'الأسئلة الشائعة',

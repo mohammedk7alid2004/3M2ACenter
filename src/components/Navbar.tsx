@@ -21,6 +21,7 @@ export function Navbar({
   const links = [
     { href: '/#features', label: t.nav.features },
     { href: '/#about', label: t.nav.about },
+    { href: '/#team', label: t.nav.team },
     { href: '/#faq', label: t.nav.faq },
     { href: '/privacy-policy', label: t.nav.privacy, isRoute: true },
     { href: '/#contact', label: t.nav.contact },
@@ -29,15 +30,12 @@ export function Navbar({
   return (
     <header className="sticky top-0 z-40 border-b border-primary/10 bg-primary/95 text-white backdrop-blur-md">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center gap-3">
+        <Link to="/" className="flex items-center" aria-label={brandName}>
           <img
             src={logoUrl || '/logo-3m2a.svg'}
             alt={brandName}
-            className="h-10 w-auto max-w-[120px] object-contain"
+            className="h-11 w-auto max-w-[140px] object-contain"
           />
-          <span className="hidden text-sm font-semibold tracking-wide text-sand/90 sm:inline">
-            {brandName}
-          </span>
         </Link>
 
         <nav className="hidden items-center gap-7 text-sm font-medium md:flex">

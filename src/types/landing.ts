@@ -73,6 +73,7 @@ export interface TeamMemberDto {
   description: LocalizedText;
   image: string;
   careerField: LocalizedText | null;
+  socialMediaLinks?: SocialLinkDto[];
 }
 
 export interface ContactUsPayload {

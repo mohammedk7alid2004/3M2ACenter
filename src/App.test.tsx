@@ -25,6 +25,7 @@ describe('EduCenterLanding App', () => {
     );
 
     expect(screen.getByText('Google Play')).toBeTruthy();
+    expect(screen.getByText('Dedicated Team & Instructors')).toBeTruthy();
     expect(screen.getAllByRole('link', { name: /Privacy Policy/i }).length).toBeGreaterThan(0);
     expect(screen.getAllByRole('link', { name: /Account & Data Deletion/i }).length).toBeGreaterThan(0);
 

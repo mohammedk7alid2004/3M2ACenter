@@ -20,13 +20,12 @@ export function Footer({
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
           <div className="space-y-4">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center">
               <img
                 src={logoUrl || '/logo-3m2a.svg'}
                 alt={brandName}
-                className="h-10 w-auto max-w-[130px] object-contain"
+                className="h-11 w-auto max-w-[140px] object-contain"
               />
-              <span className="text-base font-bold text-white">{brandName}</span>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-sand/80">{t.footer.tagline}</p>
             {socialLinks.length > 0 && (
@@ -59,6 +58,11 @@ export function Footer({
               <li>
                 <a href="/#about" className="transition hover:text-white">
                   {t.nav.about}
+                </a>
+              </li>
+              <li>
+                <a href="/#team" className="transition hover:text-white">
+                  {t.nav.team}
                 </a>
               </li>
               <li>
