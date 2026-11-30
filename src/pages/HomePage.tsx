@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, BellRing, BookOpenCheck, QrCode, Smartphone } from 'lucide-react';
+import { ArrowRight, Smartphone } from 'lucide-react';
 import type { LandingOverviewData, Language } from '@/types/landing';
 import { translations } from '@/i18n/translations';
 import { PhoneShowcase } from '@/components/PhoneShowcase';
@@ -8,8 +8,6 @@ import { FeaturesSection } from '@/components/FeaturesSection';
 import { AboutAndTeamSection } from '@/components/AboutAndTeamSection';
 import { FaqSection } from '@/components/FaqSection';
 import { ContactSection } from '@/components/ContactSection';
-
-const METRIC_ICONS = [QrCode, BookOpenCheck, BellRing] as const;
 
 export function HomePage({
   lang,
@@ -33,62 +31,62 @@ export function HomePage({
     links.find((l) => l.platformName.toLowerCase().includes('app store'))?.url ||
     '';
 
+  const primaryBtn = 'btn bg-primary text-white hover:bg-primary-light';
+  const storeInner = (
+    <>
+      <Smartphone className="size-5 text-butter" />
+      <span className="text-start leading-tight">
+        <span className="block text-[10px] font-medium uppercase tracking-wider text-white/70">
+          {t.hero.googlePlaySmall}
+        </span>
+        <span className="block text-sm font-bold">{t.hero.googlePlay}</span>
+      </span>
+    </>
+  );
+
   return (
-    <main className="mx-auto flex max-w-6xl flex-col gap-12 px-4 py-8 sm:px-6 sm:py-10">
-      <section
-        id="download"
-        className="relative overflow-hidden rounded-3xl border border-border bg-white p-6 shadow-soft sm:p-10"
-      >
-        <div className="pointer-events-none absolute -top-24 end-0 size-80 rounded-full bg-primary/5 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 start-1/3 size-64 rounded-full bg-accent/15 blur-3xl" />
+    <main>
+      <section id="download" className="relative overflow-hidden">
+        <div className="wrap grid grid-cols-1 items-center gap-14 pb-20 pt-12 sm:pt-16 lg:grid-cols-12 lg:gap-8 lg:pb-28 lg:pt-20">
+          <div className="lg:col-span-7">
+            <p className="eyebrow">{t.hero.badge}</p>
 
-        <div className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-7">
-            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-primary">
-              <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>{t.hero.badge}</span>
-            </span>
-
-            <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-ink sm:text-4xl lg:text-5xl">
+            <h1 className="display mt-5 text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-[4.4rem]">
               {t.hero.titleStart}{' '}
-              <span className="text-primary underline decoration-accent/60 decoration-4 underline-offset-4">
+              <span className="relative inline-block text-primary">
                 {t.hero.titleHighlight}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 300 14"
+                  preserveAspectRatio="none"
+                  className="absolute -bottom-2 start-0 h-2.5 w-full text-accent"
+                >
+                  <path
+                    d="M3 9 C 50 2, 95 12, 150 6 S 250 3, 297 8"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                  />
+                </svg>
               </span>
             </h1>
 
-            <p className="max-w-xl text-sm leading-relaxed text-muted sm:text-base">
-              {t.hero.subtitle}
-            </p>
+            <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted">{t.hero.subtitle}</p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="mt-9 flex flex-wrap items-center gap-4">
               {playStoreUrl ? (
                 <a
                   href={playStoreUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 rounded-xl bg-primary px-5 py-3 text-white shadow-sm transition hover:bg-primary-light"
+                  className={primaryBtn}
                 >
-                  <Smartphone className="size-5 text-accent" />
-                  <span className="text-start leading-tight">
-                    <span className="block text-[10px] font-medium text-white/80">
-                      {t.hero.googlePlaySmall}
-                    </span>
-                    <span className="block text-sm font-bold">{t.hero.googlePlay}</span>
-                  </span>
+                  {storeInner}
                 </a>
               ) : (
-                <button
-                  type="button"
-                  onClick={() => setStoreNotice(true)}
-                  className="inline-flex items-center gap-3 rounded-xl bg-primary px-5 py-3 text-white shadow-sm transition hover:bg-primary-light"
-                >
-                  <Smartphone className="size-5 text-accent" />
-                  <span className="text-start leading-tight">
-                    <span className="block text-[10px] font-medium text-white/80">
-                      {t.hero.googlePlaySmall}
-                    </span>
-                    <span className="block text-sm font-bold">{t.hero.googlePlay}</span>
-                  </span>
+                <button type="button" onClick={() => setStoreNotice(true)} className={primaryBtn}>
+                  {storeInner}
                 </button>
               )}
 
@@ -97,11 +95,11 @@ export function HomePage({
                   href={appStoreUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 rounded-xl border border-border bg-surface px-5 py-3 text-ink transition hover:border-primary/40"
+                  className="btn border-2 border-ink/15 text-ink hover:border-ink/40"
                 >
                   <Smartphone className="size-5 text-primary" />
                   <span className="text-start leading-tight">
-                    <span className="block text-[10px] font-medium text-muted">
+                    <span className="block text-[10px] font-medium uppercase tracking-wider text-muted">
                       {t.hero.appStoreSmall}
                     </span>
                     <span className="block text-sm font-bold">{t.hero.appStore}</span>
@@ -110,7 +108,7 @@ export function HomePage({
               ) : (
                 <a
                   href="#features"
-                  className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-4 py-3 text-sm font-semibold text-primary transition hover:border-primary/40 hover:bg-primary/5"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-ink underline decoration-accent decoration-2 underline-offset-8 transition hover:text-primary"
                 >
                   <span>{t.hero.exploreFeatures}</span>
                   <ArrowRight className="size-4 rtl:rotate-180" />
@@ -119,30 +117,19 @@ export function HomePage({
             </div>
 
             {storeNotice && (
-              <p className="rounded-xl border border-accent/40 bg-accent/10 px-4 py-2.5 text-xs font-medium text-ink">
+              <p className="mt-5 max-w-md rounded-2xl bg-butter px-4 py-3 text-sm font-medium text-ink">
                 {t.hero.comingSoonNote}
               </p>
             )}
 
-            <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-3">
-              {t.hero.metrics.map((metric, idx) => {
-                const MetricIcon = METRIC_ICONS[idx] ?? QrCode;
-                return (
-                  <div
-                    key={metric.value}
-                    className="flex items-center gap-3 rounded-xl border border-border bg-surface/90 px-3.5 py-3"
-                  >
-                    <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
-                      <MetricIcon className="size-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-sm font-extrabold text-primary">{metric.value}</p>
-                      <p className="truncate text-[11px] font-medium text-muted">{metric.label}</p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+            <dl className="mt-12 flex flex-wrap gap-x-10 gap-y-5 border-t border-ink/10 pt-6">
+              {t.hero.metrics.map((metric) => (
+                <div key={metric.value}>
+                  <dt className="display text-3xl text-primary">{metric.value}</dt>
+                  <dd className="mt-0.5 text-sm text-muted">{metric.label}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
           <div className="lg:col-span-5">

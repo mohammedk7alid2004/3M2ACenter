@@ -69,157 +69,145 @@ export function ContactSection({
     }
   }
 
-  return (
-    <section id="contact" className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-      <div className="space-y-4 lg:col-span-5">
-        <div className="space-y-2">
-          <span className="inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-            {t.eyebrow}
-          </span>
-          <h2 className="text-2xl font-bold text-ink sm:text-3xl">{t.title}</h2>
-          <p className="text-sm leading-relaxed text-muted">{t.subtitle}</p>
-        </div>
+  const infoRow = (Icon: typeof Phone, label: string, children: JSX.Element) => (
+    <div className="flex items-start gap-4 border-t border-ink/10 py-5">
+      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-butter text-ink">
+        <Icon className="size-[18px]" />
+      </span>
+      <div>
+        <p className="text-sm font-bold text-ink">{label}</p>
+        <div className="mt-1 space-y-0.5 text-base text-muted">{children}</div>
+      </div>
+    </div>
+  );
 
-        <div className="space-y-3 pt-1">
-          {phones.length > 0 && (
-            <div className="flex items-start gap-3 rounded-xl border border-border bg-white p-4">
-              <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
-                <Phone className="size-4" />
-              </span>
-              <div>
-                <p className="text-xs font-bold text-ink">{t.phoneLabel}</p>
-                <div className="mt-1 space-y-0.5 text-sm text-muted">
+  return (
+    <section id="contact" className="bg-sand py-20 sm:py-28">
+      <div className="wrap grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-5">
+          <p className="eyebrow">{t.eyebrow}</p>
+          <h2 className="display mt-4 text-4xl leading-[1.1] sm:text-5xl">{t.title}</h2>
+          <p className="mt-5 text-base leading-relaxed text-muted">{t.subtitle}</p>
+
+          <div className="mt-8">
+            {phones.length > 0 &&
+              infoRow(
+                Phone,
+                t.phoneLabel,
+                <>
                   {phones.map((phone) => (
                     <p key={phone}>
                       <bdi>{phone}</bdi>
                     </p>
                   ))}
-                </div>
-              </div>
-            </div>
-          )}
-
-          <div className="flex items-start gap-3 rounded-xl border border-border bg-white p-4">
-            <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
-              <Clock className="size-4" />
-            </span>
-            <div>
-              <p className="text-xs font-bold text-ink">{t.hoursLabel}</p>
-              <p className="mt-1 text-sm text-muted">{hours}</p>
-            </div>
-          </div>
-
-          {locations.length > 0 && (
-            <div className="flex items-start gap-3 rounded-xl border border-border bg-white p-4">
-              <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
-                <MapPin className="size-4" />
-              </span>
-              <div>
-                <p className="text-xs font-bold text-ink">{t.locationsLabel}</p>
-                <div className="mt-1 space-y-1 text-sm text-muted">
+                </>,
+              )}
+            {infoRow(Clock, t.hoursLabel, <p>{hours}</p>)}
+            {locations.length > 0 &&
+              infoRow(
+                MapPin,
+                t.locationsLabel,
+                <>
                   {locations.map((loc, idx) => (
                     <p key={`${loc.location ?? idx}`}>{loc.location}</p>
                   ))}
-                </div>
-              </div>
+                </>,
+              )}
+          </div>
+        </div>
+
+        <form
+          onSubmit={(e) => void handleSubmit(e)}
+          className="rounded-[2rem] bg-card p-7 shadow-[0_20px_40px_-24px_rgba(30,42,39,0.35)] sm:p-9 lg:col-span-7"
+        >
+          {sent && (
+            <div className="mb-5 flex items-center gap-2 rounded-2xl bg-sage p-4 text-sm font-semibold text-primary-dark">
+              <CheckCircle2 className="size-4 shrink-0" />
+              <span>{t.form.success}</span>
             </div>
           )}
-        </div>
-      </div>
 
-      <form
-        onSubmit={(e) => void handleSubmit(e)}
-        className="rounded-2xl border border-border bg-white p-6 shadow-sm sm:p-7 lg:col-span-7"
-      >
-        {sent && (
-          <div className="mb-4 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-sm font-medium text-emerald-800">
-            <CheckCircle2 className="size-4 shrink-0 text-emerald-600" />
-            <span>{t.form.success}</span>
-          </div>
-        )}
+          {error && (
+            <div className="mb-5 rounded-2xl bg-[#F8DDD3] p-4 text-sm font-semibold text-[#8F2E10]">
+              {error}
+            </div>
+          )}
 
-        {error && (
-          <div className="mb-4 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm font-medium text-rose-700">
-            {error}
-          </div>
-        )}
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
-            <label className="mb-1.5 block text-xs font-semibold text-ink">{t.form.name} *</label>
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder={t.form.namePlaceholder}
-              className="h-10 w-full rounded-xl border border-border bg-surface px-3.5 text-sm outline-none transition focus:border-primary focus:bg-white"
-            />
-          </div>
-
-          <div>
-            <label className="mb-1.5 block text-xs font-semibold text-ink">{t.form.email} *</label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder={t.form.emailPlaceholder}
-              className="h-10 w-full rounded-xl border border-border bg-surface px-3.5 text-sm outline-none transition focus:border-primary focus:bg-white"
-            />
-          </div>
-
-          <div>
-            <label className="mb-1.5 block text-xs font-semibold text-ink">{t.form.phone} *</label>
-            <div className="flex gap-2">
+          <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
+            <div>
+              <label className="block text-xs font-bold text-ink">{t.form.name} *</label>
               <input
                 type="text"
-                value={countryCode}
-                onChange={(e) => setCountryCode(e.target.value)}
-                className="h-10 w-20 rounded-xl border border-border bg-surface px-3 text-center text-sm outline-none focus:border-primary focus:bg-white"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder={t.form.namePlaceholder}
+                className="field"
               />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-ink">{t.form.email} *</label>
               <input
-                type="tel"
-                value={phoneNumber}
-                onChange={(e) => setPhoneNumber(e.target.value)}
-                placeholder={t.form.phonePlaceholder}
-                className="h-10 flex-1 rounded-xl border border-border bg-surface px-3.5 text-sm outline-none transition focus:border-primary focus:bg-white"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder={t.form.emailPlaceholder}
+                className="field"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-ink">{t.form.phone} *</label>
+              <div className="flex gap-3">
+                <input
+                  type="text"
+                  value={countryCode}
+                  onChange={(e) => setCountryCode(e.target.value)}
+                  className="field !w-16 text-center"
+                />
+                <input
+                  type="tel"
+                  value={phoneNumber}
+                  onChange={(e) => setPhoneNumber(e.target.value)}
+                  placeholder={t.form.phonePlaceholder}
+                  className="field flex-1"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-ink">{t.form.subject}</label>
+              <input
+                type="text"
+                value={subject}
+                onChange={(e) => setSubject(e.target.value)}
+                placeholder={t.form.subjectPlaceholder}
+                className="field"
+              />
+            </div>
+
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-bold text-ink">{t.form.message} *</label>
+              <textarea
+                rows={4}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder={t.form.messagePlaceholder}
+                className="field resize-none"
               />
             </div>
           </div>
 
-          <div>
-            <label className="mb-1.5 block text-xs font-semibold text-ink">{t.form.subject}</label>
-            <input
-              type="text"
-              value={subject}
-              onChange={(e) => setSubject(e.target.value)}
-              placeholder={t.form.subjectPlaceholder}
-              className="h-10 w-full rounded-xl border border-border bg-surface px-3.5 text-sm outline-none transition focus:border-primary focus:bg-white"
-            />
-          </div>
-
-          <div className="sm:col-span-2">
-            <label className="mb-1.5 block text-xs font-semibold text-ink">
-              {t.form.message} *
-            </label>
-            <textarea
-              rows={4}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              placeholder={t.form.messagePlaceholder}
-              className="w-full rounded-xl border border-border bg-surface p-3.5 text-sm outline-none transition focus:border-primary focus:bg-white"
-            />
-          </div>
-        </div>
-
-        <button
-          type="submit"
-          disabled={submitting}
-          className="mt-5 inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-white transition hover:bg-primary-light disabled:opacity-60 sm:w-auto"
-        >
-          <Send className="size-4" />
-          <span>{submitting ? t.form.sending : t.form.submit}</span>
-        </button>
-      </form>
+          <button
+            type="submit"
+            disabled={submitting}
+            className="btn mt-8 w-full justify-center bg-accent text-white hover:bg-[#c4552d] disabled:opacity-60 sm:w-auto"
+          >
+            <Send className="size-4 rtl:-scale-x-100" />
+            <span>{submitting ? t.form.sending : t.form.submit}</span>
+          </button>
+        </form>
+      </div>
     </section>
   );
 }

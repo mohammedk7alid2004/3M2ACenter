@@ -11,12 +11,16 @@ function getInitials(name: string): string {
   return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
 }
 
+const TINTS = ['bg-butter', 'bg-sage', 'bg-sand', 'bg-[#F2D5C6]'] as const;
+
 function TeamMemberCard({
   member,
   lang,
+  index,
 }: {
   member: TeamMemberDto;
   lang: Language;
+  index: number;
 }): JSX.Element {
   const [imgFailed, setImgFailed] = useState(false);
   const memberTitle = pickLocalized(member.title, lang);
@@ -25,8 +29,8 @@ function TeamMemberCard({
   const hasImage = Boolean(member.image) && !imgFailed;
 
   return (
-    <article className="flex w-full flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-soft sm:w-[calc(50%-0.625rem)] lg:w-[268px]">
-      <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-primary/10 via-surface to-sand/30">
+    <article className="flex flex-col">
+      <div className={`aspect-[4/5] overflow-hidden rounded-[1.75rem] ${TINTS[index % 4]}`}>
         {hasImage ? (
           <img
             src={member.image}
@@ -37,44 +41,32 @@ function TeamMemberCard({
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center">
-            <span className="grid size-16 place-items-center rounded-2xl bg-primary text-lg font-extrabold text-accent shadow-sm">
-              {getInitials(memberTitle)}
-            </span>
+            <span className="display text-6xl text-ink/70">{getInitials(memberTitle)}</span>
           </div>
         )}
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-base font-bold text-ink">{memberTitle}</h3>
-        {memberRole && (
-          <div className="mt-1.5">
-            <span className="inline-flex rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
-              {memberRole}
-            </span>
-          </div>
-        )}
-        {memberDesc && (
-          <p className="mt-2.5 line-clamp-3 flex-1 text-xs leading-relaxed text-muted">
-            {memberDesc}
-          </p>
-        )}
-        {(member.socialMediaLinks?.length ?? 0) > 0 && (
-          <div className="mt-3.5 flex flex-wrap gap-1.5 border-t border-border pt-3">
-            {member.socialMediaLinks!.map((link) => (
-              <a
-                key={`${link.platformName}-${link.url}`}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-2.5 py-1 text-[11px] font-medium text-primary transition hover:border-primary/40 hover:bg-primary/5"
-              >
-                <span>{link.platformName}</span>
-                <ArrowUpRight className="size-3" />
-              </a>
-            ))}
-          </div>
-        )}
-      </div>
+      <h3 className="mt-4 text-lg font-bold text-ink">{memberTitle}</h3>
+      {memberRole && <p className="text-sm font-semibold text-accent">{memberRole}</p>}
+      {memberDesc && (
+        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">{memberDesc}</p>
+      )}
+      {(member.socialMediaLinks?.length ?? 0) > 0 && (
+        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+          {member.socialMediaLinks!.map((link) => (
+            <a
+              key={`${link.platformName}-${link.url}`}
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary"
+            >
+              <span>{link.platformName}</span>
+              <ArrowUpRight className="size-3 rtl:-scale-x-100" />
+            </a>
+          ))}
+        </div>
+      )}
     </article>
   );
 }
@@ -96,105 +88,88 @@ export function AboutAndTeamSection({
 
   return (
     <>
-      <section
-        id="about"
-        className="grid grid-cols-1 items-center gap-8 rounded-3xl border border-border bg-white p-6 shadow-soft sm:p-8 lg:grid-cols-12"
-      >
-        <div className="space-y-4 lg:col-span-7">
-          <span className="inline-block rounded-full border border-primary/20 bg-primary/5 px-3.5 py-1 text-xs font-semibold text-primary">
-            {t.about.eyebrow}
-          </span>
-          <h2 className="text-2xl font-extrabold leading-snug text-ink sm:text-3xl">{title}</h2>
-          <p className="whitespace-pre-line border-s-4 border-accent ps-4 text-sm leading-relaxed text-muted sm:text-base">
-            {description}
-          </p>
-          {about?.externalLinkYoutube && (
-            <a
-              href={about.externalLinkYoutube}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-light"
-            >
-              <Play className="size-4 fill-current" />
-              <span>{t.about.watchVideo}</span>
-            </a>
-          )}
-        </div>
+      <section id="about" className="bg-primary py-20 text-white sm:py-28">
+        <div className="wrap grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-6">
+            <p className="eyebrow !text-butter">{t.about.eyebrow}</p>
+            <h2 className="display mt-4 text-4xl leading-[1.1] !text-white sm:text-5xl">{title}</h2>
+            <p className="mt-6 whitespace-pre-line text-lg leading-relaxed text-white/80">
+              {description}
+            </p>
+            {about?.externalLinkYoutube && (
+              <a
+                href={about.externalLinkYoutube}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn mt-8 bg-butter text-ink hover:bg-white"
+              >
+                <Play className="size-4 fill-current" />
+                <span>{t.about.watchVideo}</span>
+              </a>
+            )}
+          </div>
 
-        <div className="lg:col-span-5">
-          {about?.video ? (
-            <video
-              src={about.video}
-              controls
-              playsInline
-              className="aspect-video w-full rounded-2xl border border-border bg-black/90 object-cover"
-            />
-          ) : about?.image ? (
-            <img
-              src={about.image}
-              alt={title}
-              loading="lazy"
-              className="aspect-[4/3] w-full rounded-2xl border border-border object-cover"
-            />
-          ) : (
-            <div className="flex aspect-[4/3] flex-col items-center justify-center rounded-2xl border border-primary/15 bg-gradient-to-br from-primary to-primary-dark p-8 text-center text-white">
-              <img src="/logo-3m2a.svg" alt={title} className="h-16 w-auto object-contain" />
-              <p className="mt-4 text-xs font-medium text-sand/85">{t.hero.badge}</p>
-            </div>
-          )}
+          <div className="lg:col-span-6">
+            {about?.video ? (
+              <video
+                src={about.video}
+                controls
+                playsInline
+                className="aspect-video w-full rounded-[2rem] bg-black/90 object-cover"
+              />
+            ) : about?.image ? (
+              <img
+                src={about.image}
+                alt={title}
+                loading="lazy"
+                className="aspect-[4/3] w-full rounded-[2rem] object-cover"
+              />
+            ) : (
+              <div className="relative flex aspect-[4/3] -rotate-[1.5deg] flex-col items-center justify-center rounded-[2rem] bg-primary-dark p-8 text-center ring-1 ring-white/10 rtl:rotate-[1.5deg]">
+                <span className="absolute -end-3 -top-3 size-16 rounded-full bg-accent" />
+                <img src="/logo-3m2a.svg" alt={title} className="h-16 w-auto object-contain" />
+                <p className="mt-4 text-sm font-medium text-white/70">{t.hero.badge}</p>
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
-      <section id="team" className="space-y-6">
-        <div className="mx-auto max-w-2xl space-y-2 text-center">
-          <span className="inline-block rounded-full border border-primary/20 bg-primary/5 px-3.5 py-1 text-xs font-semibold text-primary">
-            {t.team.eyebrow}
-          </span>
-          <h2 className="text-2xl font-extrabold text-ink sm:text-3xl">{t.team.title}</h2>
-          <p className="text-sm text-muted sm:text-base">{t.team.subtitle}</p>
-        </div>
+      <section id="team" className="py-20 sm:py-28">
+        <div className="wrap">
+          <p className="eyebrow">{t.team.eyebrow}</p>
+          <h2 className="display mt-4 max-w-2xl text-4xl leading-[1.1] sm:text-5xl">
+            {t.team.title}
+          </h2>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted">{t.team.subtitle}</p>
 
-        {loading && team.length === 0 ? (
-          <div className="flex flex-wrap justify-center gap-5">
-            {Array.from({ length: 4 }).map((_, idx) => (
-              <div
-                key={idx}
-                className="w-full overflow-hidden rounded-2xl border border-border bg-white p-4 shadow-sm sm:w-[calc(50%-0.625rem)] lg:w-[268px]"
-              >
-                <div className="aspect-[4/3] animate-pulse rounded-xl bg-surface" />
-                <div className="mt-4 h-4 w-2/3 animate-pulse rounded bg-surface" />
-                <div className="mt-2 h-3 w-1/3 animate-pulse rounded bg-surface" />
-                <div className="mt-3 h-10 w-full animate-pulse rounded bg-surface" />
-              </div>
-            ))}
+          <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {loading && team.length === 0
+              ? Array.from({ length: 4 }).map((_, idx) => (
+                  <div key={idx}>
+                    <div className="aspect-[4/5] animate-pulse rounded-[1.75rem] bg-sand" />
+                    <div className="mt-4 h-4 w-2/3 animate-pulse rounded bg-sand" />
+                    <div className="mt-2 h-3 w-1/3 animate-pulse rounded bg-sand" />
+                  </div>
+                ))
+              : team.length > 0
+                ? team.map((member, idx) => (
+                    <TeamMemberCard key={member.id} member={member} lang={lang} index={idx} />
+                  ))
+                : t.team.fallbackMembers.map((member, idx) => (
+                    <article key={member.name}>
+                      <div
+                        className={`flex aspect-[4/5] items-center justify-center rounded-[1.75rem] ${TINTS[idx % 4]}`}
+                      >
+                        <span className="display text-6xl text-ink/70">{member.initials}</span>
+                      </div>
+                      <h3 className="mt-4 text-lg font-bold text-ink">{member.name}</h3>
+                      <p className="text-sm font-semibold text-accent">{member.role}</p>
+                      <p className="mt-2 text-sm leading-relaxed text-muted">{member.desc}</p>
+                    </article>
+                  ))}
           </div>
-        ) : team.length > 0 ? (
-          <div className="flex flex-wrap justify-center gap-5">
-            {team.map((member) => (
-              <TeamMemberCard key={member.id} member={member} lang={lang} />
-            ))}
-          </div>
-        ) : (
-          <div className="flex flex-wrap justify-center gap-5">
-            {t.team.fallbackMembers.map((member) => (
-              <article
-                key={member.name}
-                className="w-full rounded-2xl border border-border bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-soft sm:w-[calc(50%-0.625rem)] lg:w-[268px]"
-              >
-                <div className="grid size-12 place-items-center rounded-xl bg-primary text-sm font-extrabold text-accent">
-                  {member.initials}
-                </div>
-                <h3 className="mt-4 text-base font-bold text-ink">{member.name}</h3>
-                <div className="mt-1">
-                  <span className="inline-flex rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
-                    {member.role}
-                  </span>
-                </div>
-                <p className="mt-2.5 text-xs leading-relaxed text-muted">{member.desc}</p>
-              </article>
-            ))}
-          </div>
-        )}
+        </div>
       </section>
     </>
   );

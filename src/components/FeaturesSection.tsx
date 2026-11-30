@@ -1,77 +1,65 @@
-import {
-  BellRing,
-  BookOpenCheck,
-  CalendarDays,
-  QrCode,
-  ShieldCheck,
-  UserCheck,
-} from 'lucide-react';
 import type { Language } from '@/types/landing';
 import { translations } from '@/i18n/translations';
-
-const FEATURE_ICONS = [
-  QrCode,
-  CalendarDays,
-  BookOpenCheck,
-  BellRing,
-  UserCheck,
-  ShieldCheck,
-] as const;
 
 export function FeaturesSection({ lang }: { lang: Language }): JSX.Element {
   const t = translations[lang];
 
   return (
     <>
-      <section id="features" className="space-y-6">
-        <div className="mx-auto max-w-2xl space-y-2 text-center">
-          <span className="inline-block rounded-full border border-primary/20 bg-primary/5 px-3.5 py-1 text-xs font-semibold text-primary">
-            {t.features.eyebrow}
-          </span>
-          <h2 className="text-2xl font-extrabold text-ink sm:text-3xl">{t.features.title}</h2>
-          <p className="text-sm text-muted sm:text-base">{t.features.subtitle}</p>
-        </div>
+      <section id="features" className="bg-card py-20 sm:py-28">
+        <div className="wrap grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-4">
+            <div className="lg:sticky lg:top-28">
+              <p className="eyebrow">{t.features.eyebrow}</p>
+              <h2 className="display mt-4 text-4xl leading-[1.1] sm:text-5xl">
+                {t.features.title}
+              </h2>
+              <p className="mt-5 text-base leading-relaxed text-muted">{t.features.subtitle}</p>
+            </div>
+          </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {t.features.items.map((item, idx) => {
-            const FeatureIcon = FEATURE_ICONS[idx] ?? QrCode;
-            return (
-              <div
+          <ol className="lg:col-span-8">
+            {t.features.items.map((item, idx) => (
+              <li
                 key={item.title}
-                className="group rounded-2xl border border-border bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-soft"
+                className="grid grid-cols-[3.2rem_1fr] gap-x-4 border-t border-ink/10 py-7 first:border-t-0 first:pt-0 sm:grid-cols-[4.5rem_1fr]"
               >
-                <span className="grid size-11 place-items-center rounded-xl bg-primary/10 text-primary transition group-hover:bg-primary group-hover:text-white">
-                  <FeatureIcon className="size-5" />
+                <span className="display text-3xl text-accent sm:text-4xl">
+                  {String(idx + 1).padStart(2, '0')}
                 </span>
-                <h3 className="mt-4 text-base font-bold text-ink">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{item.desc}</p>
-              </div>
-            );
-          })}
+                <div>
+                  <h3 className="text-xl font-bold text-ink">{item.title}</h3>
+                  <p className="mt-2 max-w-xl text-base leading-relaxed text-muted">{item.desc}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      <section className="rounded-3xl border border-border bg-gradient-to-br from-white via-white to-sand/30 p-6 shadow-sm sm:p-8">
-        <div className="space-y-1.5 text-center">
-          <span className="inline-block rounded-full border border-primary/20 bg-primary/5 px-3.5 py-1 text-xs font-semibold text-primary">
-            {t.steps.eyebrow}
-          </span>
-          <h2 className="text-xl font-extrabold text-ink sm:text-2xl">{t.steps.title}</h2>
-        </div>
+      <section className="py-20 sm:py-28">
+        <div className="wrap">
+          <p className="eyebrow">{t.steps.eyebrow}</p>
+          <h2 className="display mt-4 max-w-xl text-4xl leading-[1.1] sm:text-5xl">
+            {t.steps.title}
+          </h2>
 
-        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
-          {t.steps.items.map((step) => (
-            <div
-              key={step.step}
-              className="rounded-2xl border border-border bg-white p-5 shadow-sm"
-            >
-              <span className="inline-flex size-9 items-center justify-center rounded-xl bg-primary text-xs font-extrabold text-accent">
-                {step.step}
-              </span>
-              <h3 className="mt-3.5 text-base font-bold text-ink">{step.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted">{step.desc}</p>
-            </div>
-          ))}
+          <div className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
+            {t.steps.items.map((step, idx) => (
+              <div
+                key={step.step}
+                className={`relative rounded-[2rem] p-7 pt-9 ${
+                  ['bg-butter/70', 'bg-sage/80', 'bg-sand'][idx % 3]
+                } ${idx === 1 ? 'md:mt-8' : ''}`}
+              >
+                <span className="display absolute -top-5 start-6 grid size-11 place-items-center rounded-full bg-ink text-base text-surface">
+                  {idx + 1}
+                </span>
+                <h3 className="text-xl font-bold text-ink">{step.title}</h3>
+                <p className="mt-2.5 text-base leading-relaxed text-ink/70">{step.desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     </>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { Minus, Plus } from 'lucide-react';
 import type { FaqDto, Language } from '@/types/landing';
 import { pickLocalized } from '@/services/landing-api';
 import { translations } from '@/i18n/translations';
@@ -28,48 +28,43 @@ export function FaqSection({
         }));
 
   return (
-    <section id="faq" className="mx-auto w-full max-w-3xl space-y-6">
-      <div className="space-y-2 text-center">
-        <span className="inline-block rounded-full border border-primary/20 bg-primary/5 px-3.5 py-1 text-xs font-semibold text-primary">
-          {t.eyebrow}
-        </span>
-        <h2 className="text-2xl font-extrabold text-ink sm:text-3xl">{t.title}</h2>
-        <p className="text-sm text-muted sm:text-base">{t.subtitle}</p>
-      </div>
+    <section id="faq" className="py-20 sm:py-28">
+      <div className="wrap grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-4">
+          <p className="eyebrow">{t.eyebrow}</p>
+          <h2 className="display mt-4 text-4xl leading-[1.1] sm:text-5xl">{t.title}</h2>
+          <p className="mt-5 text-base leading-relaxed text-muted">{t.subtitle}</p>
+        </div>
 
-      <div className="space-y-3">
-        {items.map((item, idx) => {
-          const isOpen = openIndex === idx;
-          return (
-            <div
-              key={item.id}
-              className={`overflow-hidden rounded-2xl border bg-white transition ${
-                isOpen
-                  ? 'border-primary/35 shadow-soft'
-                  : 'border-border shadow-sm hover:border-primary/25'
-              }`}
-            >
-              <button
-                type="button"
-                aria-expanded={isOpen}
-                onClick={() => setOpenIndex((prev) => (prev === idx ? null : idx))}
-                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-start font-semibold text-ink transition hover:bg-surface/60"
-              >
-                <span className="text-sm sm:text-base">{item.q}</span>
-                <ChevronDown
-                  className={`size-4 shrink-0 text-primary transition-transform ${
-                    isOpen ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-              {isOpen && (
-                <div className="border-t border-border px-5 py-4 text-sm leading-relaxed text-muted">
-                  {item.a}
-                </div>
-              )}
-            </div>
-          );
-        })}
+        <div className="border-b border-ink/10 lg:col-span-8">
+          {items.map((item, idx) => {
+            const isOpen = openIndex === idx;
+            return (
+              <div key={item.id} className="border-t border-ink/10">
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpenIndex((prev) => (prev === idx ? null : idx))}
+                  className="flex w-full items-center justify-between gap-6 py-6 text-start"
+                >
+                  <span className="text-lg font-semibold text-ink">{item.q}</span>
+                  <span
+                    className={`grid size-9 shrink-0 place-items-center rounded-full transition ${
+                      isOpen ? 'bg-accent text-white' : 'bg-sand text-ink'
+                    }`}
+                  >
+                    {isOpen ? <Minus className="size-4" /> : <Plus className="size-4" />}
+                  </span>
+                </button>
+                {isOpen && (
+                  <p className="-mt-2 max-w-2xl pb-6 text-base leading-relaxed text-muted">
+                    {item.a}
+                  </p>
+                )}
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

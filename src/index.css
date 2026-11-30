@@ -7,9 +7,33 @@ html {
 }
 
 body {
-  font-family: 'Poppins', 'Cairo', sans-serif;
+  font-family: 'DM Sans', 'Cairo', sans-serif;
 }
 
 html[dir='rtl'] body {
-  font-family: 'Cairo', 'Poppins', sans-serif;
+  font-family: 'Cairo', 'DM Sans', sans-serif;
+}
+
+@layer components {
+  .display {
+    @apply font-serif font-semibold tracking-tight text-ink;
+  }
+  html[dir='rtl'] .display {
+    @apply font-arabic font-bold tracking-normal;
+  }
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.14em] text-accent;
+  }
+  html[dir='rtl'] .eyebrow {
+    @apply tracking-normal text-sm;
+  }
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .btn {
+    @apply inline-flex items-center gap-3 rounded-full px-6 py-3.5 text-sm font-semibold transition;
+  }
+  .field {
+    @apply w-full border-0 border-b-2 border-ink/15 bg-transparent px-0 py-2.5 text-base text-ink outline-none transition placeholder:text-ink/35 focus:border-primary;
+  }
 }

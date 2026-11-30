@@ -28,11 +28,11 @@ export function Navbar({
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-white/95 text-ink backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-border/70 bg-surface/90 text-ink backdrop-blur">
+      <div className="wrap flex h-[72px] items-center justify-between gap-4">
         <Link
           to="/"
-          className="inline-flex items-center rounded-xl bg-primary px-2.5 py-1.5"
+          className="inline-flex items-center rounded-full bg-primary px-4 py-2"
           aria-label={brandName}
         >
           <img
@@ -42,7 +42,7 @@ export function Navbar({
           />
         </Link>
 
-        <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
+        <nav className="hidden items-center gap-7 text-sm font-medium md:flex">
           {links.map((item) =>
             item.isRoute ? (
               <Link
@@ -69,7 +69,7 @@ export function Navbar({
             type="button"
             onClick={onToggleLang}
             aria-label="Toggle language"
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-border bg-surface px-3 text-xs font-semibold text-ink transition hover:border-primary/40 hover:text-primary"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-ink transition hover:bg-sand"
           >
             <Globe className="size-4 text-primary" />
             <span>{lang === 'en' ? 'AR' : 'EN'}</span>
@@ -77,7 +77,7 @@ export function Navbar({
 
           <a
             href="/#download"
-            className="hidden h-9 items-center gap-2 rounded-xl bg-primary px-3.5 text-xs font-semibold text-white transition hover:bg-primary-light sm:inline-flex"
+            className="hidden h-10 items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-white transition hover:bg-[#c4552d] sm:inline-flex"
           >
             <Smartphone className="size-4" />
             <span>{t.nav.downloadApp}</span>
@@ -87,7 +87,7 @@ export function Navbar({
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle menu"
-            className="grid size-9 place-items-center rounded-xl border border-border bg-surface text-ink md:hidden"
+            className="grid size-10 place-items-center rounded-full bg-sand text-ink md:hidden"
           >
             {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -95,7 +95,7 @@ export function Navbar({
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-border bg-white px-4 py-4 md:hidden">
+        <div className="border-t border-border bg-surface px-5 py-5 md:hidden">
           <div className="flex flex-col gap-3 text-sm font-medium">
             {links.map((item) =>
               item.isRoute ? (
@@ -121,7 +121,7 @@ export function Navbar({
             <a
               href="/#download"
               onClick={() => setMobileOpen(false)}
-              className="mt-1 inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-xs font-semibold text-white"
+              className="mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-accent px-4 py-3 text-sm font-semibold text-white"
             >
               <Smartphone className="size-4" />
               <span>{t.nav.downloadApp}</span>
