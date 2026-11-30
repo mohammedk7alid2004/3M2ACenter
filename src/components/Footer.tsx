@@ -1,17 +1,15 @@
 import { Link } from 'react-router-dom';
-import type { Language, SocialLinkDto } from '@/types/landing';
+import type { Language } from '@/types/landing';
 import { translations } from '@/i18n/translations';
 
 export function Footer({
   lang,
   logoUrl,
   brandName,
-  socialLinks,
 }: {
   lang: Language;
   logoUrl?: string | null;
   brandName: string;
-  socialLinks: SocialLinkDto[];
 }): JSX.Element {
   const t = translations[lang];
 
@@ -30,21 +28,6 @@ export function Footer({
             <p className="max-w-sm text-base leading-relaxed text-surface/70">
               {t.footer.tagline}
             </p>
-            {socialLinks.length > 0 && (
-              <div className="flex flex-wrap gap-2 pt-1">
-                {socialLinks.map((link) => (
-                  <a
-                    key={`${link.platformName}-${link.url}`}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold text-surface transition hover:bg-butter hover:text-ink"
-                  >
-                    {link.platformName}
-                  </a>
-                ))}
-              </div>
-            )}
           </div>
 
           <div className="md:col-span-3">

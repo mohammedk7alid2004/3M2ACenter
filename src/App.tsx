@@ -74,7 +74,6 @@ export function AppContent(): JSX.Element {
         lang={lang}
         logoUrl={data.settings?.footerLogoUrl ?? data.settings?.navbarLogoUrl}
         brandName={brandName}
-        socialLinks={data.social?.links ?? []}
       />
     </div>
   );
